@@ -1,0 +1,49 @@
+<div class="container">
+  <div class="toolbar">
+    <button (click)="openAddForm()">Add Student</button>
+    <input
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearchChange()"
+      placeholder="Search by name or email..."
+    />
+  </div>
+
+  <div *ngIf="showForm" class="form-box">
+    <input [(ngModel)]="currentStudent.name" placeholder="Name" />
+    <input [(ngModel)]="currentStudent.email" placeholder="Email" />
+    <input [(ngModel)]="currentStudent.level" type="number" placeholder="Level" />
+    <input [(ngModel)]="currentStudent.grade" type="number" step="0.1" placeholder="Grade" />
+    <div *ngIf="errorMsg" style="color: red;">{{ errorMsg }}</div>
+    <button (click)="submitForm()">{{ isEditMode ? 'Update' : 'Save' }}</button>
+    <button (click)="cancelForm()">Cancel</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Level</th>
+        <th>Grade</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of students">
+        <td>{{ s.id }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.level }}</td>
+        <td>{{ s.grade }}</td>
+        <td>
+          <button (click)="openEditForm(s)">Edit</button>
+          <button (click)="deleteStudent(s.id!)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="students.length === 0">
+        <td colspan="6">No students found.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
