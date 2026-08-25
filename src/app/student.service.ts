@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Student } from './student/student.model';
+import { Student, Page } from './student/student.model';
 
 @Injectable({ providedIn: 'root' })
 export class StudentService {
@@ -9,12 +9,12 @@ export class StudentService {
 
   constructor(private http: HttpClient) {}
 
-  getAll(): Observable<Student[]> {
-    return this.http.get<Student[]>(this.baseUrl);
+  getAll(page: number, size: number): Observable<Page<Student>> {
+    return this.http.get<Page<Student>>(this.baseUrl, { params: { page, size } });
   }
 
-  search(query: string): Observable<Student[]> {
-    return this.http.get<Student[]>(`${this.baseUrl}/search`, { params: { query } });
+  search(query: string, page: number, size: number): Observable<Page<Student>> {
+    return this.http.get<Page<Student>>(`${this.baseUrl}/search`, { params: { query, page, size } });
   }
 
   create(student: Student): Observable<Student> {

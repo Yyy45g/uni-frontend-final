@@ -1,32 +1,33 @@
-<div class="container">
+<div class="container" [dir]="translation.currentLang === 'ar' ? 'rtl' : 'ltr'">
   <div class="toolbar">
-    <button (click)="openAddForm()">Add Student</button>
+    <button (click)="openAddForm()">{{ translation.t('addStudent') }}</button>
     <input
       [(ngModel)]="searchTerm"
       (ngModelChange)="onSearchChange()"
-      placeholder="Search by name or email..."
+      [placeholder]="translation.t('searchPlaceholder')"
     />
+    <button (click)="toggleLang()">{{ translation.currentLang === 'en' ? 'عربي' : 'English' }}</button>
   </div>
 
   <div *ngIf="showForm" class="form-box">
-    <input [(ngModel)]="currentStudent.name" placeholder="Name" />
-    <input [(ngModel)]="currentStudent.email" placeholder="Email" />
-    <input [(ngModel)]="currentStudent.level" type="number" placeholder="Level" />
-    <input [(ngModel)]="currentStudent.grade" type="number" step="0.1" placeholder="Grade" />
+    <input [(ngModel)]="currentStudent.name" [placeholder]="translation.t('name')" />
+    <input [(ngModel)]="currentStudent.email" [placeholder]="translation.t('email')" />
+    <input [(ngModel)]="currentStudent.level" type="number" [placeholder]="translation.t('level')" />
+    <input [(ngModel)]="currentStudent.grade" type="number" step="0.1" [placeholder]="translation.t('grade')" />
     <div *ngIf="errorMsg" style="color: red;">{{ errorMsg }}</div>
-    <button (click)="submitForm()">{{ isEditMode ? 'Update' : 'Save' }}</button>
-    <button (click)="cancelForm()">Cancel</button>
+    <button (click)="submitForm()">{{ isEditMode ? translation.t('update') : translation.t('save') }}</button>
+    <button (click)="cancelForm()">{{ translation.t('cancel') }}</button>
   </div>
 
   <table>
     <thead>
       <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Level</th>
-        <th>Grade</th>
-        <th>Actions</th>
+        <th>{{ translation.t('id') }}</th>
+        <th>{{ translation.t('name') }}</th>
+        <th>{{ translation.t('email') }}</th>
+        <th>{{ translation.t('level') }}</th>
+        <th>{{ translation.t('grade') }}</th>
+        <th>{{ translation.t('actions') }}</th>
       </tr>
     </thead>
     <tbody>
@@ -37,13 +38,27 @@
         <td>{{ s.level }}</td>
         <td>{{ s.grade }}</td>
         <td>
-          <button (click)="openEditForm(s)">Edit</button>
-          <button (click)="deleteStudent(s.id!)">Delete</button>
+          <button (click)="openEditForm(s)">{{ translation.t('edit') }}</button>
+          <button (click)="deleteStudent(s.id!)">{{ translation.t('delete') }}</button>
         </td>
       </tr>
       <tr *ngIf="students.length === 0">
-        <td colspan="6">No students found.</td>
+        <td colspan="6">{{ translation.t('noStudents') }}</td>
       </tr>
     </tbody>
   </table>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button (click)="prevPage()" [disabled]="currentPage === 0">{{ translation.t('previous') }}</button>
+    <button
+      *ngFor="let p of pageNumbers"
+      (click)="goToPage(p)"
+      [style.fontWeight]="p === currentPage ? 'bold' : 'normal'"
+    >
+      {{ p + 1 }}
+    </button>
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages - 1">{{ translation.t('next') }}</button>
+  </div>
+
+  <p *ngIf="totalElements > 0">{{ translation.t('total') }}: {{ totalElements }} {{ translation.t('students') }}</p>
 </div>
